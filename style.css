@@ -217,10 +217,6 @@ h3 {
     padding: 50px;
 }
 
-.project-card.highlighted {
-    border-color: gold;
-}
-
 .project-card > a:hover,
 .project-card > a:focus-visible {
     background-color: var(--accent-color);
@@ -231,15 +227,26 @@ h3 {
     display: none;
 }
 
-#highlight-button,
-#hidden-button {
+.filter-button {
     background-color: var(--card-color);
     color: var(--accent-color);
     padding: var(--space-sm) var(--space-md);
     border: 1px solid var(--accent-color);
     border-radius: 6px;
     cursor: pointer;
-    margin-bottom: var(--space-md);
+}
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-1g);
+}
+
+.filter-button:hover,
+.filter-button:focus-visible {
+    background-color: var(--accent-color);
+    color: var(--background-color);
 }
 
 @media (max-width: 600px) {

@@ -28,7 +28,7 @@ const projects = [
     {
         name: "The Unseen",
         engine: "Unreal Engine",
-        language: "C++"
+        language: "Blueprints"
     }
 ]
 
@@ -44,34 +44,19 @@ function setCardVisibility(card, isVisible) {
     card.classList.toggle("hidden", !isVisible);
 }
 
-const robloxProjects = getProjectsByEngine("Roblox");
-const unityProjects = getProjectsByEngine("Unity 2D");
-const unrealProjects = getProjectsByEngine("Unreal Engine");
+function filterProjects(engine) {
 
-const luauLanguages = getProjectsByLanguage("Luau");
+    projectCards.forEach((card) => {
+        const matchesEngine = engine === "All" || card.dataset.engine === engine;
 
-console.log(robloxProjects);
-console.log(unityProjects);
-console.log(unrealProjects);
-console.log(luauLanguages);
+        setCardVisibility(card, matchesEngine);
+    })
 
-for (const project of robloxProjects) {
-    console.log(project.name);
+    const visibleCards = document.querySelectorAll(".project-card:not(.hidden)");
+
+    projectsHeading.textContent = `Projects (${visibleCards.length})`;
 }
 
-for (const project of unityProjects) {
-    console.log(project.name);
-}
-
-for (const project of unrealProjects) {
-    console.log(project.name);
-}
-
-for (const project of projects) {
-    console.log(`${project.name} was made with ${project.engine} using ${project.language}.`);
-}
-
-const projectsSection = document.querySelector("#projects");
 const projectCards = document.querySelectorAll(".project-card");
 
 console.log(projectCards.length); // 5
@@ -82,24 +67,13 @@ projectsHeading.textContent = `Projects (${projects.length})`;
 
 const firstCard = document.querySelector(".project-card");
 
-const highlightButton = document.querySelector("#highlight-button");
-const hiddenButton = document.querySelector("#hidden-button");
+const filterButtons = document.querySelectorAll(".filter-button");
 
-let robloxVisible = true;
-
-hiddenButton.addEventListener("click", () => {
-    
-    robloxVisible = !robloxVisible;
-
-    projectCards.forEach((card) => {
-
-        if (card.dataset.engine == "Roblox") {
-            setCardVisibility(card, robloxVisible);
-        }
+filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        filterProjects(button.dataset.filter);
     });
-
-    hiddenButton.textContent = robloxVisible ? "Hide Roblox Projects" : "Show Roblox Projects";
-})
+});
 
 console.log(firstCard.dataset.engine);
 console.log(firstCard.dataset.language);
