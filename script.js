@@ -69,9 +69,17 @@ const firstCard = document.querySelector(".project-card");
 
 const filterButtons = document.querySelectorAll(".filter-button");
 
+function setActiveFilter(selectedButton) {
+
+    filterButtons.forEach((button) => {
+        button.classList.toggle("active", button === selectedButton);
+    })
+}
+
 filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
         filterProjects(button.dataset.filter);
+        setActiveFilter(button);
     });
 });
 

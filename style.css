@@ -240,11 +240,12 @@ h3 {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-sm);
-    margin-bottom: var(--space-1g);
+    margin-bottom: var(--space-lg);
 }
 
 .filter-button:hover,
-.filter-button:focus-visible {
+.filter-button:focus-visible,
+.filter-button.active {
     background-color: var(--accent-color);
     color: var(--background-color);
 }
