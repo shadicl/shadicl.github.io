@@ -98,8 +98,17 @@ projectCards.forEach((card) => {
 const root = document.documentElement;
 const themeButton = document.querySelector("#theme-button");
 
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "light") {
+    root.classList.add("light-theme");
+    themeButton.textContent = "Dark Mode";
+}
+
 themeButton.addEventListener("click", () => {
     const isLightTheme = root.classList.toggle("light-theme");
 
     themeButton.textContent = isLightTheme ? "Dark Mode" : "Light Mode";
+
+    localStorage.setItem("theme", isLightTheme ? "light" : "dark");
 });
