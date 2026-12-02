@@ -94,3 +94,12 @@ projectCards.forEach((card) => {
         console.log(card.dataset.engine);
     }
 });
+
+const root = document.documentElement;
+const themeButton = document.querySelector("#theme-button");
+
+themeButton.addEventListener("click", () => {
+    const isLightTheme = root.classList.toggle("light-theme");
+
+    themeButton.textContent = isLightTheme ? "Dark Mode" : "Light Mode";
+});

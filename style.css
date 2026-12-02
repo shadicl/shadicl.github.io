@@ -11,13 +11,32 @@
     --space-md: 15px;
     --space-lg: 25px;
     --space-xl: 40px;
+
+    --text-color: #ffffff;
+    --title-color: #a5b4fc;
+    --intro-color: #384c68;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+:root.light-theme {
+    --background-color: #f1f5f9;
+    --card-color: #ffffff;
+    --border-color: #cbd5e1;
+    --heading-color: #1d4ed8;
+    --accent-color: #0e7490;
+
+    --text-color: #1e293b;
+    --title-color: #3730a3;
+    --intro-color: #dbeafe;
+    --shadow-color: rgba(0, 0, 0, 0.1);
 }
 
 * {
     box-sizing: border-box;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
     outline: 3px solid var(--accent-color);
     outline-offset: 6px;
     border-radius: 4px;
@@ -35,15 +54,18 @@ html {
 
 body {
     background-color: var(--background-color);
-    color: white;
+    color: var(--text-color);
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     font-size: 16px;
     line-height: 1.6;
     margin: 0;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
 }
 
 h1 {
-    color: #a5b4fc;
+    color: var(--title-color);
     font-size: clamp(26px, calc(20px + 2vw), 42px);
 }
 
@@ -66,8 +88,22 @@ h3 {
     color: var(--accent-color);
 }
 
+.theme-controls {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#theme-button {
+    background-color: var(--card-color);
+    color: var(--accent-color);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
 #introduction {
-    background-color: #384c68;
+    background-color: var(--intro-color);
     padding: 20px;
     margin: 20px 0;
     border: 2px solid var(--border-color);
@@ -99,7 +135,7 @@ h3 {
 }
 
 #tableOfContents a {
-    color: white;
+    color: var(--text-color);
     text-decoration: none;
     padding: var(--space-sm);
 
@@ -126,7 +162,7 @@ h3 {
     min-width: 0;
 
     transition: transform 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px var(--shadow-color);
 
     overflow-wrap: anywhere;
 
@@ -264,6 +300,14 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    body {
+        transition: none;
+    }
+
+    #tableOfContents a {
+        transition: none;
     }
 
     .project-card {
