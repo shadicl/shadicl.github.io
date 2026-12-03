@@ -1,47 +1,22 @@
-console.log("Portfolio loaded successfully!");
+// DOM References
 
-const projects = [
-    {
-        name: "Difficulty Chart",
-        engine: "Roblox",
-        language: "Luau"
-    },
+const root = document.documentElement;
+const themeButton = document.querySelector("#theme-button");
 
-    {
-        name: "Universal Survival",
-        engine: "Roblox",
-        language: "Luau"
-    },
+const projectCards = document.querySelectorAll(".project-card");
+const projectsHeading = document.querySelector("#projects-heading");
+const filterButtons = document.querySelectorAll(".filter-button");
 
-    {
-        name: "Skeplete",
-        engine: "Unity 2D",
-        language: "C#"
-    },
-
-    {
-        name: "Natural Volcano Survival",
-        engine: "Unity 2D",
-        language: "C#"
-    },
-
-    {
-        name: "The Unseen",
-        engine: "Unreal Engine",
-        language: "Blueprints"
-    }
-]
-
-function getProjectsByEngine(engine) {
-    return projects.filter(project => project.engine === engine);
-}
-
-function getProjectsByLanguage(language) {
-    return projects.filter(project => project.language === language);
-}
+// Functions
 
 function setCardVisibility(card, isVisible) {
     card.classList.toggle("hidden", !isVisible);
+}
+
+function updateProjectCount() {
+    const visibleCards = document.querySelectorAll("project-card:not(.hidden)");
+
+    projectsHeading.textContent = `Projects (${visibleCards.length})`;
 }
 
 function filterProjects(engine) {
@@ -52,22 +27,38 @@ function filterProjects(engine) {
         setCardVisibility(card, matchesEngine);
     })
 
-    const visibleCards = document.querySelectorAll(".project-card:not(.hidden)");
-
-    projectsHeading.textContent = `Projects (${visibleCards.length})`;
+    updateProjectCount();
 }
 
-const projectCards = document.querySelectorAll(".project-card");
+function applyTheme(theme) {
+    const isLightTheme = theme === "light";
 
-console.log(projectCards.length); // 5
+    root.classList.toggle("light-theme", isLightTheme);
 
-const projectsHeading = document.querySelector("#projects-heading");
+    themeButton.textContent = isLightTheme ? "Dark Mode" : "Light Mode";
+}
 
-projectsHeading.textContent = `Projects (${projects.length})`;
+function loadTheme() {
 
-const firstCard = document.querySelector(".project-card");
+    try {
+        const savedTheme = localStorage.getItem("theme");
 
-const filterButtons = document.querySelectorAll(".filter-button");
+        applyTheme(savedTheme === "light" ? "light" : "dark");
+    } catch (error) {
+        console.warn("Unable to load theme:", error);
+
+        applyTheme("dark");
+    }
+}
+
+function saveTheme(theme) {
+    
+    try {
+        localStorage.setItem("theme", theme);
+    } catch (error) {
+        console.warn("Unable to save theme:", error);
+    }
+}
 
 function setActiveFilter(selectedButton) {
 
@@ -76,6 +67,13 @@ function setActiveFilter(selectedButton) {
     })
 }
 
+function initialize() {
+    updateProjectCount();
+    loadTheme();
+}
+
+// Main Code
+
 filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
         filterProjects(button.dataset.filter);
@@ -83,32 +81,13 @@ filterButtons.forEach((button) => {
     });
 });
 
-console.log(firstCard.dataset.engine);
-console.log(firstCard.dataset.language);
-
-projectCards.forEach((card) => {
-    
-    console.log(card.dataset.engine);
-
-    if (card.dataset.engine == "Roblox") {
-        console.log(card.dataset.engine);
-    }
-});
-
-const root = document.documentElement;
-const themeButton = document.querySelector("#theme-button");
-
-const savedTheme = localStorage.getItem("theme");
-
-if (savedTheme === "light") {
-    root.classList.add("light-theme");
-    themeButton.textContent = "Dark Mode";
-}
-
 themeButton.addEventListener("click", () => {
-    const isLightTheme = root.classList.toggle("light-theme");
+    const isLightTheme = root.classList.contains("light-theme");
 
-    themeButton.textContent = isLightTheme ? "Dark Mode" : "Light Mode";
+    const nextTheme = isLightTheme ? "dark" : "light";
 
-    localStorage.setItem("theme", isLightTheme ? "light" : "dark");
+    applyTheme(nextTheme);
+    saveTheme(nextTheme);
 });
+
+initialize();
