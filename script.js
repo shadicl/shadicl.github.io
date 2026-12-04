@@ -14,7 +14,7 @@ function setCardVisibility(card, isVisible) {
 }
 
 function updateProjectCount() {
-    const visibleCards = document.querySelectorAll("project-card:not(.hidden)");
+    const visibleCards = document.querySelectorAll(".project-card:not(.hidden)");
 
     projectsHeading.textContent = `Projects (${visibleCards.length})`;
 }
@@ -63,7 +63,12 @@ function saveTheme(theme) {
 function setActiveFilter(selectedButton) {
 
     filterButtons.forEach((button) => {
-        button.classList.toggle("active", button === selectedButton);
+        const isActive = button === selectedButton;
+
+
+        button.classList.toggle("active", isActive);
+
+        button.setAttribute("aria-pressed", String(isActive));
     })
 }
 

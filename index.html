@@ -4,14 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Steven's Portfolio</title>
+    <title>Steven Tran | Game Developer Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <meta name="description"
+        content="Game development portfolio of Steven Tran, featuring programming and game design projects developed using Roblox Studio, Unity, and Unreal Engine.">
 </head>
 
 <body>
 
-    <div class="main-container">
+    <main class="main-container">
 
         <div class="theme-controls">
             <button id="theme-button" type="button">
@@ -21,7 +23,7 @@
 
         <section id="introduction">
         <h1>Hello! My name is Steven Tran!</h1>
-        <p>I am a game developer that is specialized in programming in multiple languages and has experiences with general game design elements like narrative design.</p>
+        <p>I am a game developer that is specialized in programming and interactive systems. I have experiences with developing games using Roblox Studio, Unity, and Unreal Engine, with additional experiences in game design, narrative design, and level development.</p>
         </section>
 
         <nav id="tableOfContents">
@@ -41,23 +43,23 @@
         </nav>
         
         <section id="projects">
-            <h2 id="projects-heading">Projects</h2>
+            <h2 id="projects-heading" aria-live="polite">Projects</h2>
             <p>The projects I have are developed using different game engines like Roblox Studio, Unity, and Unreal Engine. I also have experience programming in languages such as C++ and Python.</p>
 
             <div class="project-filters">
-                <button class="filter-button active" data-filter="All">
+                <button class="filter-button active" data-filter="All" aria-pressed="true">
                     All Projects
                 </button>
 
-                <button class="filter-button" data-filter="Roblox">
+                <button class="filter-button" data-filter="Roblox" aria-pressed="false">
                     Roblox
                 </button>
 
-                <button class="filter-button" data-filter="Unity 2D">
+                <button class="filter-button" data-filter="Unity 2D" aria-pressed="false">
                     Unity
                 </button>
 
-                <button class="filter-button" data-filter="Unreal Engine">
+                <button class="filter-button" data-filter="Unreal Engine" aria-pressed="false">
                     Unreal Engine
                 </button>
             </div>
@@ -161,12 +163,14 @@
                     <div class="project-image">
                         <img src="images/The Unseen Screenshot 1.png"
                             alt="Entrance to the Backrooms of The Unseen"
-                            width="400">
+                            width="400"
+                            loading="lazy">
 
                         <span class="engine-label">Unreal Engine 5</span>
                     </div>
 
-                    <video controls width="400">
+                    <video controls width="400"
+                            preload="none">
                         <source src="videos/The Unseen Main Menu.mp4" type="video/mp4">
                         Your browser does not support HTML video.
                     </video>
@@ -229,7 +233,7 @@
                 </li>
             </ul>
         </section>
-    </div>
+    </main>
 </body>
 
 </html>
